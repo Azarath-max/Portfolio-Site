@@ -11,7 +11,7 @@ export const profile = {
   titleLine2: "Engineer",
   tagline: "Backend Development · Automation · AI Integration",
   summary:
-    "Computer Engineering graduate building backend services and AI-powered automation systems with Python and FastAPI. I believe in building reliable software through strict validation, deterministic logic, and one principle: never send a guess to a customer.",
+    "Computer Engineering graduate building backend services and AI-powered automation systems with Python and FastAPI. Focused on strict validation, deterministic processing, and building reliable, maintainable software.",
   email: "cpe.panopio.johngabriel@gmail.com",
   resume: "/resume.pdf",
   links: {
