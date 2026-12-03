@@ -198,7 +198,8 @@ export default function Projects() {
         <p className="projects-intro">
           Backend services and automation systems built with Python, FastAPI, n8n,
           REST APIs, databases, and AI integrations. Open any project for its
-          architecture, implementation, and testing notes.
+          architecture, implementation, and testing notes. Developed with
+          AI-assisted workflows, directed and reviewed by me.
         </p>
 
         {PROJECT_GROUPS.map((group) => {
