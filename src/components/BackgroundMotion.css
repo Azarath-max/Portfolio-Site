@@ -1,0 +1,80 @@
+.bg-motion {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-motion-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.bg-motion-orb--one {
+  width: min(42rem, 60vw);
+  height: min(42rem, 60vw);
+  top: -12rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(47, 111, 78, 0.12) 0%, transparent 72%);
+}
+
+.bg-motion-orb--two {
+  width: min(34rem, 48vw);
+  height: min(34rem, 48vw);
+  top: 38%;
+  right: -8rem;
+  background: radial-gradient(circle, rgba(47, 111, 78, 0.1) 0%, transparent 72%);
+}
+
+.bg-motion-orb--three {
+  width: min(30rem, 44vw);
+  height: min(30rem, 44vw);
+  bottom: -10rem;
+  left: 30%;
+  background: radial-gradient(circle, rgba(47, 111, 78, 0.08) 0%, transparent 74%);
+}
+
+:root[data-theme="dark"] .bg-motion-orb--one {
+  background: radial-gradient(circle, rgba(76, 175, 125, 0.14) 0%, transparent 72%);
+}
+
+:root[data-theme="dark"] .bg-motion-orb--two {
+  background: radial-gradient(circle, rgba(76, 175, 125, 0.1) 0%, transparent 72%);
+}
+
+:root[data-theme="dark"] .bg-motion-orb--three {
+  background: radial-gradient(circle, rgba(76, 175, 125, 0.08) 0%, transparent 74%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-motion-orb--one {
+    animation: bg-float-a 24s ease-in-out infinite alternate;
+  }
+
+  .bg-motion-orb--two {
+    animation: bg-float-b 28s ease-in-out infinite alternate;
+  }
+
+  .bg-motion-orb--three {
+    animation: bg-float-c 32s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes bg-float-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3rem, 2rem, 0) scale(1.04); }
+}
+
+@keyframes bg-float-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2.5rem, -2rem, 0) scale(1.05); }
+}
+
+@keyframes bg-float-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(2rem, -1.5rem, 0) scale(1.03); }
+}

@@ -7,6 +7,7 @@ import Projects from "./components/Projects.jsx";
 import Education from "./components/Education.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import BackgroundMotion from "./components/BackgroundMotion.jsx";
 import useScrollReveal from "./hooks/useScrollReveal.js";
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
 
   return (
     <>
+      <BackgroundMotion />
       <Navbar />
       <main>
         <Hero />

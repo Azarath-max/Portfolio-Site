@@ -99,6 +99,12 @@ section {
   scroll-margin-top: 88px;
 }
 
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* Focus visibility for keyboard navigation */
 a:focus-visible,
 button:focus-visible {
