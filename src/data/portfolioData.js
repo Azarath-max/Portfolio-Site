@@ -20,11 +20,9 @@ export const profile = {
   },
 };
 
-export const about = `I'm a Computer Engineering graduate from Pamantasan ng Lungsod ng San Pablo, with a foundation in both software and hardware. I'm most interested in software development work that sits behind the scenes — backend services, APIs, and automation that make systems dependable.
+export const about = `I'm a Computer Engineering graduate from Pamantasan ng Lungsod ng San Pablo with a foundation in software and hardware. I'm interested in software development, particularly backend services and automation, and I focus on writing code that is clear, validated, and reliable.
 
-I like building things carefully: validating inputs, handling edge cases, and making sure the logic is clear before it reaches a user. Through my projects, I've learned that good software isn't just about making something work, but making it reliable when things go wrong.
-
-Before focusing on development, I interned as a Drive Test Analyst at COMIT Telecom Philippines, where working with real network data taught me to troubleshoot methodically and pay close attention to detail.`;
+During my internship as a Drive Test Analyst at COMIT Telecom Philippines, I worked with real network data and learned to troubleshoot issues methodically.`;
 
 export const quickFacts = [
   { label: "Status", value: "Open to entry-level backend and automation roles" },
