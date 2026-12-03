@@ -135,6 +135,23 @@ button:focus-visible {
   margin-bottom: var(--space-4);
 }
 
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease 0.15s;
+}
+
+.reveal.is-visible .section-heading::after {
+  transform: scaleX(1);
+}
+
 .eyebrow {
   display: block;
   font-family: var(--font-mono);

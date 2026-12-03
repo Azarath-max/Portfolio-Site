@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile } from "../data/portfolioData.js";
 import ThemeToggle from "./ThemeToggle.jsx";
@@ -14,11 +14,53 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const handleLinkClick = () => setOpen(false);
 
+  useEffect(() => {
+    const sectionIds = navLinks.map((link) => link.href.slice(1));
+
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const next = max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0;
+      setScrollProgress(next);
+    };
+
+    const updateActiveSection = () => {
+      const offset = 120;
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top - offset <= 0) current = id;
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      updateProgress();
+      updateActiveSection();
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
     <header className="navbar">
+      <div
+        className="navbar-progress"
+        aria-hidden="true"
+        style={{ width: `${scrollProgress}%` }}
+      />
       <div className="navbar-inner container-wide">
         <a
           href="#top"
@@ -52,11 +94,20 @@ export default function Navbar() {
         </a>
 
         <nav className="navbar-links" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const id = link.href.slice(1);
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "true" : undefined}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="navbar-right">
@@ -75,11 +126,21 @@ export default function Navbar() {
 
       {open && (
         <nav className="navbar-mobile" aria-label="Mobile navigation">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={handleLinkClick}>
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const id = link.href.slice(1);
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={isActive ? "is-active" : undefined}
+                aria-current={isActive ? "true" : undefined}
+                onClick={handleLinkClick}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
       )}
     </header>
