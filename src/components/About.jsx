@@ -7,7 +7,11 @@ export default function About() {
       <div className="container-wide about-grid">
         <div>
           <h2 className="section-heading">About</h2>
-          <p>{about}</p>
+          <div className="about-text">
+            {about.split(/\n\n+/).map((paragraph, i) => (
+              <p key={i}>{paragraph.trim()}</p>
+            ))}
+          </div>
         </div>
 
         <aside className="about-highlights" aria-label="Highlights">

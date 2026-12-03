@@ -9,7 +9,7 @@ export const profile = {
   initials: "JP",
   titleLine1: "Junior Software",
   titleLine2: "Engineer",
-  tagline: "Backend Development · Automation · AI Integration",
+  tagline: "Software Development · Backend · Automation",
   summary:
     "Computer Engineering graduate building backend services and AI-powered automation systems with Python and FastAPI. Focused on strict validation, deterministic processing, and building reliable, maintainable software.",
   email: "cpe.panopio.johngabriel@gmail.com",
@@ -20,12 +20,16 @@ export const profile = {
   },
 };
 
-export const about = `I'm a Computer Engineering graduate from Pamantasan ng Lungsod ng San Pablo (PLSP), with a foundation in both software and hardware. My interest is in software development, especially backend systems, APIs, and databases. I've built automation systems in n8n that connect webhooks, REST APIs, PostgreSQL, Airtable, and Gemini to validate, classify, and route incoming data, including a RAG-based customer success system backed by pgvector. I then rebuilt its routing core as a FastAPI service, which is where I learned that the interesting part of an AI feature is not the prompt: it is the validation, the tests, and the decision about what the system does when the model is wrong. Before this, I interned as a Drive Test Analyst at COMIT Telecom Philippines, where I analyzed real network data, which taught me to troubleshoot methodically.`;
+export const about = `I'm a Computer Engineering graduate from Pamantasan ng Lungsod ng San Pablo, with a foundation in both software and hardware. I'm most interested in software development work that sits behind the scenes — backend services, APIs, and automation that make systems dependable.
+
+I like building things carefully: validating inputs, handling edge cases, and making sure the logic is clear before it reaches a user. Through my projects, I've learned that good software isn't just about making something work, but making it reliable when things go wrong.
+
+Before focusing on development, I interned as a Drive Test Analyst at COMIT Telecom Philippines, where working with real network data taught me to troubleshoot methodically and pay close attention to detail.`;
 
 export const quickFacts = [
   { label: "Status", value: "Open to entry-level backend and automation roles" },
   { label: "Location", value: "Makati City, Metro Manila" },
-  { label: "Focus", value: "Backend · APIs · Automation" },
+  { label: "Focus", value: "Software Development · Backend · Automation" },
   { label: "Education", value: "BS Computer Engineering, 2026" },
   { label: "Currently Learning", value: "TypeScript · Node.js" },
 ];
