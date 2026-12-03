@@ -20,8 +20,35 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner container-wide">
-        <a href="#top" className="navbar-brand" onClick={handleLinkClick}>
-          {profile.initials}
+        <a
+          href="#top"
+          className="navbar-brand"
+          onClick={handleLinkClick}
+          aria-label={`${profile.shortName} home`}
+        >
+          <svg
+            className="navbar-brand-mark"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 5h5v8a2.5 2.5 0 1 1-5 0"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M14 19V5h3.5a3.5 3.5 0 1 1 0 7H14"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </a>
 
         <nav className="navbar-links" aria-label="Main navigation">

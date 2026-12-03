@@ -166,6 +166,68 @@ export const projects = [
     },
   },
   {
+    title: "DraftDesk",
+    category: "backend",
+    status: "Completed",
+    summary:
+      "A full-stack support inbox where Gemini classifies tickets and drafts replies from a knowledge base, but nothing is sent until an agent approves it. Built as a FastAPI + React system with pgvector retrieval, explicit human review gates, audit trails, and SLA tracking.",
+    techStack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini API",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker",
+      "pytest",
+    ],
+    link: "https://github.com/Azarath-max/DraftDesk",
+    liveLink: "https://draft-desk-topaz.vercel.app",
+    liveLabel: "Live demo",
+    image: "/projects/draftdesk.jpg",
+    details: {
+      overview:
+        "DraftDesk is a support triage workspace: inbound messages become tickets, Gemini drafts a response grounded in retrieved knowledge-base documents, and an agent reviews, edits, approves, or rejects the draft. The core rule is enforced in code — AI drafts, human decides.",
+      problem:
+        "Support teams want AI speed without giving a model the final word. The risk is not just a bad draft; it is an unreviewed message reaching a customer with wrong policy, missing context, or invented details.",
+      technologies: [
+        "Python + FastAPI",
+        "PostgreSQL + pgvector",
+        "Alembic migrations",
+        "Google Gemini (classification + drafting)",
+        "React + Vite + TypeScript",
+        "Tailwind CSS",
+        "Docker Compose",
+        "pytest + Ruff + GitHub Actions CI",
+      ],
+      architecture: [
+        "Inbound message or webhook creates a ticket and stores it with owner/scoping rules.",
+        "Triage retrieves relevant knowledge-base chunks via pgvector, then asks Gemini for a structured draft and classification.",
+        "The draft is validated in code: cited IDs must come from retrieved documents, and crisis language can force urgent priority.",
+        "Ticket moves to awaiting_review; a human can edit, approve, or reject. Approval records an audit event but does not auto-send.",
+        "Dashboard aggregates queue counts, SLA states, draft acceptance, and nearest deadlines.",
+      ],
+      implementation: [
+        "Built JWT auth, ticket CRUD, status transitions as a small finite-state machine, and audit events written in the same transaction as meaningful changes.",
+        "Implemented knowledge-base ingestion for manual docs, PDF/DOCX/XLSX imports, and public link imports with size/scheme/safety checks.",
+        "Stored cited source IDs on tickets so the UI can show where a draft came from; draft edits are audited without storing draft text in audit detail.",
+        "Added inbound webhook dedupe via unique (owner_id, external_id), request IDs, and structured access logging.",
+      ],
+      testing: [
+        "98 pytest tests against real PostgreSQL/pgvector with Gemini replaced by deterministic fakes; Gemini REST client tested with httpx.MockTransport.",
+        "Coverage gate passed at 99.82% in CI, with tests targeting failure paths: bad JWTs, AI outages, ownership violations, failed embeddings, and exact SLA boundaries.",
+        "CI runs Alembic upgrade/downgrade checks, Ruff, pytest coverage gate, frontend build, and production dependency audit.",
+      ],
+      future: [
+        "Connect an email provider behind an explicit send action after approval.",
+        "Add role-aware assignment and team queues.",
+        "Evaluate draft quality with human feedback signals beyond unedited approval rate.",
+      ],
+    },
+  },
+  {
     title: "AI Lead Qualification & Smart Sales Routing System",
     category: "automation",
     status: "Completed",
