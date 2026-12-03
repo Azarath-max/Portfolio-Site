@@ -188,7 +188,7 @@ export const projects = [
     link: "https://github.com/Azarath-max/DraftDesk",
     liveLink: "https://draft-desk-topaz.vercel.app",
     liveLabel: "Live demo",
-    image: "/projects/draftdesk.jpg",
+    image: "/projects/draftdesk.png",
     details: {
       overview:
         "DraftDesk is a support triage workspace: inbound messages become tickets, Gemini drafts a response grounded in retrieved knowledge-base documents, and an agent reviews, edits, approves, or rejects the draft. The core rule is enforced in code — AI drafts, human decides.",
