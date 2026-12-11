@@ -87,6 +87,8 @@ function ProjectCard({ project, onImageClick, onOpenDetails }) {
             className="project-image"
             src={project.image}
             alt={`Screenshot of ${project.title}`}
+            loading="lazy"
+            decoding="async"
           />
         </button>
       )}

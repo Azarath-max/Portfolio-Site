@@ -1,12 +1,14 @@
 :root {
-  --color-bg: #fafbf9;
-  --color-surface: #ffffff;
-  --color-text: #1a1d1b;
-  --color-text-secondary: #5b615c;
-  --color-border: #e1e4de;
-  --color-accent: #2f6f4e;
-  --color-accent-dark: #234f38;
-  --color-accent-tint: #eaf2ee;
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#fafbf9, #14171a);
+  --color-surface: light-dark(#ffffff, #1b1f22);
+  --color-text: light-dark(#1a1d1b, #edefea);
+  --color-text-secondary: light-dark(#5b615c, #9ba39b);
+  --color-border: light-dark(#e1e4de, #2b2f2c);
+  --color-accent: light-dark(#2f6f4e, #4caf7d);
+  --color-accent-dark: light-dark(#234f38, #6fc79a);
+  --color-accent-tint: light-dark(#eaf2ee, rgba(76, 175, 125, 0.14));
 
   --font-sans:
     "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -21,20 +23,15 @@
   --space-4: 2.5rem;
   --space-5: 4rem;
   --space-6: 6rem;
+}
 
+/* Map the meta override back to CSS so color-scheme and light-dark() follow it.
+   With no override the meta stays "light dark" and the system preference wins. */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --color-bg: #14171a;
-  --color-surface: #1b1f22;
-  --color-text: #edefea;
-  --color-text-secondary: #9ba39b;
-  --color-border: #2b2f2c;
-  --color-accent: #4caf7d;
-  --color-accent-dark: #6fc79a;
-  --color-accent-tint: rgba(76, 175, 125, 0.14);
-
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
 }
 
