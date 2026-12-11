@@ -1,5 +1,12 @@
 import { useEffect } from "react";
-import { getRouteMeta, notFoundMeta, SITE_URL } from "../data/seo.js";
+import {
+  getRouteJsonLd,
+  getRouteMeta,
+  notFoundMeta,
+  SITE_URL,
+} from "../data/seo.js";
+
+const JSON_LD_ID = "route-jsonld";
 
 function setMeta(attribute, key, content) {
   let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -19,6 +26,20 @@ function setCanonical(href) {
     document.head.appendChild(link);
   }
   link.setAttribute("href", href);
+}
+
+function setJsonLd(data) {
+  const existing = document.getElementById(JSON_LD_ID);
+  if (!data) {
+    existing?.remove();
+    return;
+  }
+
+  const tag = existing ?? document.createElement("script");
+  tag.id = JSON_LD_ID;
+  tag.type = "application/ld+json";
+  tag.textContent = JSON.stringify(data);
+  if (!existing) document.head.appendChild(tag);
 }
 
 export default function useDocumentMeta(pathname) {
@@ -43,5 +64,7 @@ export default function useDocumentMeta(pathname) {
       // Never canonicalize an unknown URL to the homepage.
       document.head.querySelector('link[rel="canonical"]')?.remove();
     }
+
+    setJsonLd(getRouteJsonLd(pathname));
   }, [pathname]);
 }

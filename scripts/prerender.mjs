@@ -5,7 +5,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { getAllPaths, getRouteMeta, SITE_URL } from "../src/data/seo.js";
+import {
+  getAllPaths,
+  getRouteJsonLd,
+  getRouteMeta,
+  SITE_URL,
+} from "../src/data/seo.js";
 
 const distDir = fileURLToPath(new URL("../dist/", import.meta.url));
 
@@ -24,7 +29,7 @@ function replaceTag(html, pattern, replacement) {
   return html.replace(pattern, () => replacement);
 }
 
-function withMeta(html, meta, url) {
+function withMeta(html, meta, url, jsonLd) {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
 
@@ -65,6 +70,15 @@ function withMeta(html, meta, url) {
     `<meta name="twitter:description" content="${description}" />`,
   );
 
+  if (jsonLd) {
+    // Escape "<" so the JSON can never close the script tag early.
+    const payload = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+    html = html.replace(
+      "</head>",
+      () => `    <script id="route-jsonld" type="application/ld+json">${payload}</script>\n  </head>`,
+    );
+  }
+
   return html;
 }
 
@@ -75,7 +89,12 @@ for (const path of paths) {
   const found = getRouteMeta(path);
   if (!found) throw new Error(`prerender: no metadata for ${path}`);
 
-  const html = withMeta(template, found.meta, `${SITE_URL}${path}`);
+  const html = withMeta(
+    template,
+    found.meta,
+    `${SITE_URL}${path}`,
+    getRouteJsonLd(path),
+  );
   const segments = path.split("/").filter(Boolean);
   const last = segments[segments.length - 1];
   const dir = join(distDir, ...segments);

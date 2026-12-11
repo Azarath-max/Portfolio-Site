@@ -98,3 +98,45 @@ export function getAllPaths() {
     ...projects.map((project) => `/projects/${project.slug}`),
   ];
 }
+
+// Structured data for routes that need more than the global Person block.
+export function getRouteJsonLd(pathname) {
+  const found = getRouteMeta(pathname);
+  if (!found) return null;
+
+  if (found.path === "/") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "John Gabriel Panopio",
+      url: `${SITE_URL}/`,
+      description: routeMeta["/"].description,
+      author: {
+        "@type": "Person",
+        name: "John Gabriel L. Panopio",
+        url: `${SITE_URL}/`,
+      },
+    };
+  }
+
+  const match = found.path.match(/^\/projects\/([a-z0-9-]+)$/);
+  if (!match) return null;
+
+  const project = projects.find((item) => item.slug === match[1]);
+  if (!project) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.title,
+    description: projectMeta(project).description,
+    url: `${SITE_URL}${found.path}`,
+    ...(project.link ? { codeRepository: project.link } : {}),
+    keywords: project.techStack,
+    author: {
+      "@type": "Person",
+      name: "John Gabriel L. Panopio",
+      url: `${SITE_URL}/`,
+    },
+  };
+}
