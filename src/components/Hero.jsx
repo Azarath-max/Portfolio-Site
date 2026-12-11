@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { FileText, Github, Linkedin, Mail } from "lucide-react";
 import { profile, quickFacts } from "../data/portfolioData.js";
 import "./Hero.css";
@@ -17,12 +18,12 @@ export default function Hero() {
           <p className="hero-summary">{profile.summary}</p>
 
           <div className="hero-actions">
-            <a href="#experience" className="btn btn-primary">
+            <Link to="/experience" className="btn btn-primary">
               View Experience
-            </a>
-            <a href="#contact" className="btn btn-secondary">
+            </Link>
+            <Link to="/contact" className="btn btn-secondary">
               Contact Me
-            </a>
+            </Link>
             {profile.resume && (
               <a
                 href={profile.resume}

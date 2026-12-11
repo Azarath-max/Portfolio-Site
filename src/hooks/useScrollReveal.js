@@ -3,7 +3,7 @@ import { useEffect } from "react";
 // Watches every element with the "reveal" class and adds "is-visible"
 // once it scrolls into view. CSS (see index.css) handles the actual
 // animation and already no-ops this under prefers-reduced-motion.
-export default function useScrollReveal() {
+export default function useScrollReveal(key) {
   useEffect(() => {
     const revealEls = document.querySelectorAll(".reveal");
 
@@ -22,5 +22,5 @@ export default function useScrollReveal() {
     revealEls.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, []);
+  }, [key]);
 }
