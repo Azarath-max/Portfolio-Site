@@ -94,6 +94,7 @@ export const learningSkills = ["TypeScript", "Node.js"];
 export const projects = [
   {
     title: "Customer Support Triage API",
+    slug: "customer-support-triage-api",
     category: "backend",
     status: "Completed",
     summary:
@@ -169,6 +170,7 @@ export const projects = [
   },
   {
     title: "DraftDesk",
+    slug: "draftdesk",
     category: "backend",
     status: "Completed",
     summary:
@@ -231,6 +233,7 @@ export const projects = [
   },
   {
     title: "AI Lead Qualification & Smart Sales Routing System",
+    slug: "ai-lead-qualification",
     category: "automation",
     status: "Completed",
     summary:
@@ -293,6 +296,7 @@ export const projects = [
   },
   {
     title: "AI Customer Support Ticket Triage & Routing System",
+    slug: "ai-support-ticket-triage",
     category: "automation",
     status: "Completed",
     summary:
@@ -352,6 +356,7 @@ export const projects = [
   },
   {
     title: "AI Customer Success Inbound Automation & Triage System",
+    slug: "ai-customer-success-triage",
     category: "automation",
     status: "Completed",
     summary:
@@ -403,6 +408,7 @@ export const projects = [
   },
   {
     title: "AI Customer Onboarding Welcome Automation",
+    slug: "ai-customer-onboarding",
     category: "automation",
     status: "Completed",
     summary:
@@ -457,6 +463,7 @@ export const projects = [
   },
   {
     title: "IT Helpdesk Ticketing System",
+    slug: "it-helpdesk",
     category: "backend",
     status: "Completed",
     summary:

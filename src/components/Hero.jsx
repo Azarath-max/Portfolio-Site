@@ -42,7 +42,7 @@ export default function Hero() {
               className="icon-link"
               href={profile.links.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noreferrer me"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -51,7 +51,7 @@ export default function Hero() {
               className="icon-link"
               href={profile.links.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noreferrer me"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />

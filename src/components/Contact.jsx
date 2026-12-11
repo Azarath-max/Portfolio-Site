@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section reveal">
       <div className="container">
-        <h2 className="section-heading">Let's Connect</h2>
+        <h1 className="section-heading">Let's Connect</h1>
         <p className="contact-text">
           I'm open to entry-level opportunities, collaborations, and
           conversations about technology. Feel free to reach out.
@@ -21,7 +21,7 @@ export default function Contact() {
             className="btn btn-secondary"
             href={profile.links.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noreferrer me"
           >
             <Linkedin size={16} />
             LinkedIn
@@ -30,7 +30,7 @@ export default function Contact() {
             className="btn btn-secondary"
             href={profile.links.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noreferrer me"
           >
             <Github size={16} />
             GitHub

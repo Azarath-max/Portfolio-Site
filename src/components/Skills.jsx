@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section reveal">
       <div className="container-wide">
-        <h2 className="section-heading">Skills</h2>
+        <h1 className="section-heading">Skills</h1>
 
         <div className="skills-grid">
           {skillGroups.map((group) => (

@@ -20,6 +20,10 @@ export default function Navbar() {
 
   const handleLinkClick = () => setOpen(false);
 
+  // Keep the parent link active on nested routes such as /projects/draftdesk.
+  const isActive = (to) =>
+    location.pathname === to || location.pathname.startsWith(`${to}/`);
+
   return (
     <header className="navbar">
       <div className="navbar-progress" aria-hidden="true" />
@@ -57,13 +61,13 @@ export default function Navbar() {
 
         <nav className="navbar-links" aria-label="Main navigation">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.to;
+            const active = isActive(link.to);
             return (
               <TransitionLink
                 key={link.to}
                 to={link.to}
-                className={isActive ? "is-active" : undefined}
-                aria-current={isActive ? "page" : undefined}
+                className={active ? "is-active" : undefined}
+                aria-current={active ? "page" : undefined}
               >
                 {link.label}
               </TransitionLink>
@@ -88,13 +92,13 @@ export default function Navbar() {
       {open && (
         <nav className="navbar-mobile" aria-label="Mobile navigation">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.to;
+            const active = isActive(link.to);
             return (
               <TransitionLink
                 key={link.to}
                 to={link.to}
-                className={isActive ? "is-active" : undefined}
-                aria-current={isActive ? "page" : undefined}
+                className={active ? "is-active" : undefined}
+                aria-current={active ? "page" : undefined}
                 onClick={handleLinkClick}
               >
                 {link.label}

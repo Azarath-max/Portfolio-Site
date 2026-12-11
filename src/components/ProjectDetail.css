@@ -1,0 +1,59 @@
+.project-detail {
+  max-width: 780px;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+.project-detail-title {
+  font-size: 1.9rem;
+  margin-bottom: 0;
+}
+
+.project-detail-summary {
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+}
+
+.project-detail-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin-top: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+.project-detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.project-detail-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+/* The detail sections use h2 for a correct heading outline on a full page. */
+.project-detail .detail-section h2 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
