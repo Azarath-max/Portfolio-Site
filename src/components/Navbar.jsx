@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { profile } from "../data/portfolioData.js";
 import ThemeToggle from "./ThemeToggle.jsx";
+import TransitionLink from "./TransitionLink.jsx";
 import "./Navbar.css";
 
 const navLinks = [
@@ -15,36 +16,15 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
 
   const handleLinkClick = () => setOpen(false);
 
-  useEffect(() => {
-    const updateProgress = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const next = max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0;
-      setScrollProgress(next);
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-    };
-  }, [location.pathname]);
-
   return (
     <header className="navbar">
-      <div
-        className="navbar-progress"
-        aria-hidden="true"
-        style={{ width: `${scrollProgress}%` }}
-      />
+      <div className="navbar-progress" aria-hidden="true" />
       <div className="navbar-inner container-wide">
-        <Link
+        <TransitionLink
           to="/"
           className="navbar-brand"
           onClick={handleLinkClick}
@@ -73,20 +53,20 @@ export default function Navbar() {
               strokeLinejoin="round"
             />
           </svg>
-        </Link>
+        </TransitionLink>
 
         <nav className="navbar-links" aria-label="Main navigation">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to;
             return (
-              <Link
+              <TransitionLink
                 key={link.to}
                 to={link.to}
                 className={isActive ? "is-active" : undefined}
                 aria-current={isActive ? "page" : undefined}
               >
                 {link.label}
-              </Link>
+              </TransitionLink>
             );
           })}
         </nav>
@@ -110,7 +90,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const isActive = location.pathname === link.to;
             return (
-              <Link
+              <TransitionLink
                 key={link.to}
                 to={link.to}
                 className={isActive ? "is-active" : undefined}
@@ -118,7 +98,7 @@ export default function Navbar() {
                 onClick={handleLinkClick}
               >
                 {link.label}
-              </Link>
+              </TransitionLink>
             );
           })}
         </nav>

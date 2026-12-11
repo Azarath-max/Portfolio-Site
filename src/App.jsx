@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
@@ -15,8 +15,10 @@ import useScrollReveal from "./hooks/useScrollReveal.js";
 function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  // Layout effect so the new route is captured at the top by a view transition.
+  useLayoutEffect(() => {
+    // Bypass the global smooth-scroll so the snapshot is taken at the top.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;

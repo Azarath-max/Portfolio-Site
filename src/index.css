@@ -56,6 +56,26 @@ body {
     color 0.2s ease;
 }
 
+/* ---------- Route + theme view transitions ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
+}
+
+/* The crossfade owns the change; skip the per-property color transitions. */
+:root:active-view-transition body {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -217,8 +237,7 @@ button:focus-visible {
   color: var(--color-accent);
 }
 
-/* Scroll-reveal: only animates when the visitor hasn't asked for reduced motion.
-   Default state is fully visible so nothing breaks without JS or with reduced motion. */
+/* Scroll-reveal fallback: an observer adds .is-visible where view timelines are unavailable. */
 .reveal {
   opacity: 1;
 }
@@ -235,6 +254,49 @@ button:focus-visible {
   .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Scroll-driven reveal: tied to the viewport with no observer or re-render.
+   useScrollReveal() skips its observer when this query matches. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: scroll-reveal both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .section-heading::after {
+      transform: scaleX(0);
+      transition: none;
+      animation: heading-underline both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 80%;
+    }
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heading-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

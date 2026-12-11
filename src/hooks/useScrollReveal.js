@@ -5,6 +5,14 @@ import { useEffect } from "react";
 // animation and already no-ops this under prefers-reduced-motion.
 export default function useScrollReveal(key) {
   useEffect(() => {
+    // Native view timelines handle the reveal in CSS; skip the observer entirely.
+    if (
+      typeof CSS !== "undefined" &&
+      CSS.supports?.("animation-timeline", "view()")
+    ) {
+      return;
+    }
+
     const revealEls = document.querySelectorAll(".reveal");
 
     const observer = new IntersectionObserver(

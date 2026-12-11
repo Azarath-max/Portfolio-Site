@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { FileText, Github, Linkedin, Mail } from "lucide-react";
+import TransitionLink from "./TransitionLink.jsx";
 import { profile, quickFacts } from "../data/portfolioData.js";
 import "./Hero.css";
 
@@ -18,12 +18,12 @@ export default function Hero() {
           <p className="hero-summary">{profile.summary}</p>
 
           <div className="hero-actions">
-            <Link to="/experience" className="btn btn-primary">
+            <TransitionLink to="/experience" className="btn btn-primary">
               View Experience
-            </Link>
-            <Link to="/contact" className="btn btn-secondary">
+            </TransitionLink>
+            <TransitionLink to="/contact" className="btn btn-secondary">
               Contact Me
-            </Link>
+            </TransitionLink>
             {profile.resume && (
               <a
                 href={profile.resume}

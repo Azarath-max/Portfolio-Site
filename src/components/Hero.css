@@ -62,6 +62,45 @@
   }
 }
 
+/* Scroll-linked depth: `translate` composes with the drift `transform`. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero::before {
+      animation:
+        hero-drift 18s ease-in-out infinite alternate,
+        hero-parallax linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 60vh;
+    }
+
+    .hero::after {
+      animation:
+        hero-drift 22s ease-in-out infinite alternate-reverse,
+        hero-parallax-soft linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 60vh;
+    }
+  }
+}
+
+@keyframes hero-parallax {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 48px;
+  }
+}
+
+@keyframes hero-parallax-soft {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 26px;
+  }
+}
+
 .hero-name {
   font-family: var(--font-mono);
   font-size: 0.85rem;

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { ExternalLink, Github, Globe, X } from "lucide-react";
 import { projects } from "../data/portfolioData.js";
 import "./Projects.css";
@@ -151,47 +150,50 @@ function ProjectCard({ project, onImageClick, onOpenDetails }) {
 }
 
 export default function Projects() {
-  const [lightboxImage, setLightboxImage] = useState(null);
   const [activeProject, setActiveProject] = useState(null);
-  const lastTrigger = useRef(null);
-  const closeButton = useRef(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const detailsRef = useRef(null);
+  const lightboxRef = useRef(null);
 
-  const overlayOpen = Boolean(lightboxImage || activeProject);
-
-  const openDetails = (project, event) => {
-    lastTrigger.current = event.currentTarget;
+  const openDetails = (project) => {
     setActiveProject(project);
+    setDetailsOpen(true);
   };
 
-  const closeAll = () => {
-    setLightboxImage(null);
-    setActiveProject(null);
-    if (lastTrigger.current) lastTrigger.current.focus();
+  const openLightbox = (project) => {
+    setLightboxImage({ src: project.image, title: project.title });
+    setLightboxOpen(true);
   };
+
+  // showModal() has no declarative equivalent, so keep it in step with state.
+  useEffect(() => {
+    const dialog = detailsRef.current;
+    if (detailsOpen && dialog && !dialog.open) dialog.showModal();
+  }, [detailsOpen]);
 
   useEffect(() => {
-    if (!overlayOpen) return;
+    const dialog = lightboxRef.current;
+    if (lightboxOpen && dialog && !dialog.open) dialog.showModal();
+  }, [lightboxOpen]);
 
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        // Close the image first if it is on top of the details panel.
-        if (lightboxImage) setLightboxImage(null);
-        else closeAll();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
+  // A modal dialog makes the page inert but does not stop it scrolling.
+  useEffect(() => {
+    if (!detailsOpen && !lightboxOpen) return;
+
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [overlayOpen, lightboxImage]);
+  }, [detailsOpen, lightboxOpen]);
 
-  useEffect(() => {
-    if (activeProject && closeButton.current) closeButton.current.focus();
-  }, [activeProject]);
+  // Clicking the dialog element itself means the backdrop; clicks on content don't count.
+  const closeOnBackdrop = (event) => {
+    if (event.target === event.currentTarget) event.currentTarget.close();
+  };
 
   return (
     <section id="projects" className="section reveal">
@@ -220,13 +222,8 @@ export default function Projects() {
                   <ProjectCard
                     key={project.title}
                     project={project}
-                    onImageClick={() =>
-                      setLightboxImage({
-                        src: project.image,
-                        title: project.title,
-                      })
-                    }
-                    onOpenDetails={(e) => openDetails(project, e)}
+                    onImageClick={() => openLightbox(project)}
+                    onOpenDetails={() => openDetails(project)}
                   />
                 ))}
               </div>
@@ -235,100 +232,98 @@ export default function Projects() {
         })}
       </div>
 
-      {overlayOpen &&
-        createPortal(
+      <dialog
+        ref={detailsRef}
+        className="project-dialog"
+        aria-labelledby="project-detail-title"
+        onClose={() => setDetailsOpen(false)}
+        onClick={closeOnBackdrop}
+      >
+        {activeProject && (
           <>
-            {activeProject && (
-              <div className="overlay" onClick={closeAll}>
-                <div
-                  className="detail-panel"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="project-detail-title"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <div className="detail-panel-header">
-                    <h3 id="project-detail-title">{activeProject.title}</h3>
-                    <button
-                      ref={closeButton}
-                      className="detail-close"
-                      onClick={closeAll}
-                      aria-label="Close project details"
-                    >
-                      <X size={20} />
-                    </button>
-                  </div>
-
-                  <div className="detail-panel-body">
-                    {DETAIL_SECTIONS.filter(
-                      (s) => activeProject.details[s.key],
-                    ).map((s) => (
-                      <DetailSection
-                        key={s.key}
-                        sectionKey={s.key}
-                        label={s.label}
-                        value={activeProject.details[s.key]}
-                      />
-                    ))}
-                  </div>
-
-                  {(activeProject.link || activeProject.liveLink) && (
-                    <div className="detail-panel-footer">
-                      {activeProject.link && (
-                        <a
-                          className="project-link"
-                          href={activeProject.link}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Github size={15} /> View repository{" "}
-                          <ExternalLink size={13} />
-                        </a>
-                      )}
-                      {activeProject.liveLink && (
-                        <a
-                          className="project-link project-link--live"
-                          href={activeProject.liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Globe size={15} />{" "}
-                          {activeProject.liveLabel || "Live demo"}{" "}
-                          <ExternalLink size={13} />
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {lightboxImage && (
-              <div
-                className="overlay overlay--image"
-                role="dialog"
-                aria-modal="true"
-                aria-label={`${lightboxImage.title} screenshot, enlarged`}
-                onClick={() => setLightboxImage(null)}
+            <div className="detail-panel-header">
+              <h3 id="project-detail-title">{activeProject.title}</h3>
+              <button
+                className="detail-close"
+                onClick={() => detailsRef.current?.close()}
+                aria-label="Close project details"
               >
-                <button
-                  className="lightbox-close"
-                  onClick={() => setLightboxImage(null)}
-                  aria-label="Close"
-                >
-                  <X size={22} />
-                </button>
-                <img
-                  className="lightbox-image"
-                  src={lightboxImage.src}
-                  alt={`Enlarged screenshot of ${lightboxImage.title}`}
-                  onClick={(e) => e.stopPropagation()}
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="detail-panel-body">
+              {DETAIL_SECTIONS.filter(
+                (s) => activeProject.details[s.key],
+              ).map((s) => (
+                <DetailSection
+                  key={s.key}
+                  sectionKey={s.key}
+                  label={s.label}
+                  value={activeProject.details[s.key]}
                 />
+              ))}
+            </div>
+
+            {(activeProject.link || activeProject.liveLink) && (
+              <div className="detail-panel-footer">
+                {activeProject.link && (
+                  <a
+                    className="project-link"
+                    href={activeProject.link}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Github size={15} /> View repository{" "}
+                    <ExternalLink size={13} />
+                  </a>
+                )}
+                {activeProject.liveLink && (
+                  <a
+                    className="project-link project-link--live"
+                    href={activeProject.liveLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Globe size={15} />{" "}
+                    {activeProject.liveLabel || "Live demo"}{" "}
+                    <ExternalLink size={13} />
+                  </a>
+                )}
               </div>
             )}
-          </>,
-          document.body,
+          </>
         )}
+      </dialog>
+
+      <dialog
+        ref={lightboxRef}
+        className="lightbox-dialog"
+        aria-label={
+          lightboxImage
+            ? `${lightboxImage.title} screenshot, enlarged`
+            : "Enlarged screenshot"
+        }
+        onClose={() => setLightboxOpen(false)}
+        onClick={closeOnBackdrop}
+      >
+        {lightboxImage && (
+          <>
+            <button
+              className="lightbox-close"
+              onClick={() => lightboxRef.current?.close()}
+              aria-label="Close enlarged screenshot"
+            >
+              <X size={22} />
+            </button>
+            <img
+              className="lightbox-image"
+              src={lightboxImage.src}
+              alt={`Enlarged screenshot of ${lightboxImage.title}`}
+            />
+          </>
+        )}
+      </dialog>
     </section>
   );
 }
