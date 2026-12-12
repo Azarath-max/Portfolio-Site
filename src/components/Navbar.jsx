@@ -49,6 +49,7 @@ export default function Navbar() {
             </defs>
             {/* Outer rounded-square frame */}
             <rect
+              className="navbar-brand-frame"
               x="3"
               y="3"
               width="26"
