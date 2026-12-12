@@ -8,15 +8,6 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container-wide hero-grid">
         <div className="hero-main">
-          <img
-            className="hero-emblem"
-            src="/hero-emblem.png"
-            alt=""
-            aria-hidden="true"
-            width="1536"
-            height="1024"
-            decoding="async"
-          />
           <p className="hero-name">{profile.shortName}</p>
           <h1 className="hero-title">
             {profile.titleLine1}
