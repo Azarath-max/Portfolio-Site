@@ -47,19 +47,22 @@ export default function Navbar() {
                 <stop offset="100%" stopColor="var(--brand-mark-end)" />
               </linearGradient>
             </defs>
-            {/* Outer chamfered frame */}
-            <path
-              d="M9 2.5H23L29.5 9V23L23 29.5H9L2.5 23V9L9 2.5Z"
+            {/* Outer rounded-square frame */}
+            <rect
+              x="3"
+              y="3"
+              width="26"
+              height="26"
+              rx="7"
               stroke="url(#jp-mark-gradient)"
               strokeWidth="1.2"
-              strokeLinejoin="miter"
             />
             {/* Inner corner accents */}
             <path
-              d="M9.5 5.5H7.5V7.5M22.5 5.5H24.5V7.5M9.5 26.5H7.5V24.5M22.5 26.5H24.5V24.5"
+              d="M8 6.5H6.5V8M24 6.5H25.5V8M8 25.5H6.5V24M24 25.5H25.5V24"
               stroke="var(--brand-mark)"
               strokeWidth="0.9"
-              strokeLinecap="square"
+              strokeLinecap="round"
               opacity="0.75"
             />
             {/* J */}
