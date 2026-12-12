@@ -18,8 +18,8 @@ export default function Hero() {
           <p className="hero-summary">{profile.summary}</p>
 
           <div className="hero-actions">
-            <TransitionLink to="/experience" className="btn btn-primary">
-              View Experience
+            <TransitionLink to="/projects" className="btn btn-primary">
+              View Projects
             </TransitionLink>
             <TransitionLink to="/contact" className="btn btn-secondary">
               Contact Me
@@ -27,7 +27,7 @@ export default function Hero() {
             {profile.resume && (
               <a
                 href={profile.resume}
-                className="btn btn-secondary"
+                className="btn btn-ghost"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -66,14 +66,27 @@ export default function Hero() {
           </div>
         </div>
 
-        <aside className="hero-panel" aria-label="Quick facts">
-          {quickFacts.map((fact) => (
-            <div className="hero-panel-row" key={fact.label}>
-              <span className="hero-panel-label">{fact.label}</span>
-              <span className="hero-panel-value">{fact.value}</span>
-            </div>
-          ))}
-        </aside>
+        <div className="hero-aside">
+          <figure className="hero-portrait">
+            <img
+              src="/portrait.jpg"
+              alt="Portrait of John Gabriel Panopio"
+              width="992"
+              height="1056"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </figure>
+
+          <aside className="hero-panel" aria-label="Quick facts">
+            {quickFacts.map((fact) => (
+              <div className="hero-panel-row" key={fact.label}>
+                <span className="hero-panel-label">{fact.label}</span>
+                <span className="hero-panel-value">{fact.value}</span>
+              </div>
+            ))}
+          </aside>
+        </div>
       </div>
     </section>
   );

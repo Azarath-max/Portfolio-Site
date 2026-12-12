@@ -1,3 +1,10 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
 .contact-text {
   color: var(--color-text-secondary);
   max-width: 52ch;
@@ -19,4 +26,53 @@
 .contact-email-value {
   font-family: var(--font-mono);
   color: var(--color-text);
+}
+
+.contact-services {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-3);
+  background: var(--color-surface);
+}
+
+.contact-services-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.contact-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-service {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-service:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.contact-service-title {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.contact-service-text {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
 }

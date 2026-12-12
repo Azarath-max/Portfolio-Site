@@ -1,5 +1,6 @@
 .experience-item {
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
   border-radius: 10px;
   padding: var(--space-3);
   background: var(--color-surface);
@@ -19,13 +20,17 @@
 
 .experience-period {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
 }
 
 .experience-company {
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   color: var(--color-accent);
   font-weight: 500;
   font-size: 0.95rem;

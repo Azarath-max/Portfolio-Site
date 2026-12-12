@@ -21,16 +21,52 @@
 .project-detail-summary {
   color: var(--color-text-secondary);
   margin-top: var(--space-2);
+  max-width: 66ch;
+}
+
+.project-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.project-detail-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.project-detail-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.project-detail-meta-value {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.project-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .project-detail-image {
   width: 100%;
-  max-height: 420px;
+  max-height: 440px;
   object-fit: contain;
   margin-top: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: var(--color-bg);
+  background: light-dark(#eef2ee, #111415);
 }
 
 .project-detail-sections {
@@ -47,6 +83,12 @@
   margin-top: var(--space-4);
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .project-detail-meta {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The detail sections use h2 for a correct heading outline on a full page. */

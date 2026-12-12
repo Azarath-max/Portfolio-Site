@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { ExternalLink, Github, Globe } from "lucide-react";
+import { Github, Globe } from "lucide-react";
 import { projects } from "../data/portfolioData.js";
 import TransitionLink from "./TransitionLink.jsx";
 import NotFound from "./NotFound.jsx";
@@ -83,13 +83,48 @@ export default function ProjectDetail() {
         </h1>
         <p className="project-detail-summary">{project.summary}</p>
 
-        {project.techStack && (
-          <div className="project-tech-tags">
-            {project.techStack.map((tech) => (
-              <span className="project-tech-tag" key={tech}>
-                {tech}
+        <div className="project-detail-meta" aria-label="Project details">
+          <div className="project-detail-meta-item">
+            <span className="project-detail-meta-label">Type</span>
+            <span className="project-detail-meta-value">{groupLabel}</span>
+          </div>
+          <div className="project-detail-meta-item">
+            <span className="project-detail-meta-label">Status</span>
+            <span className="project-detail-meta-value">{project.status}</span>
+          </div>
+          {project.techStack && (
+            <div className="project-detail-meta-item">
+              <span className="project-detail-meta-label">Stack</span>
+              <span className="project-detail-meta-value">
+                {project.techStack.slice(0, 4).join(", ")}
+                {project.techStack.length > 4 ? " +" : ""}
               </span>
-            ))}
+            </div>
+          )}
+        </div>
+
+        {(project.link || project.liveLink) && (
+          <div className="project-detail-actions">
+            {project.liveLink && (
+              <a
+                className="btn btn-primary"
+                href={project.liveLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Globe size={16} /> {project.liveLabel || "Live demo"}
+              </a>
+            )}
+            {project.link && (
+              <a
+                className="btn btn-secondary"
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github size={16} /> View source
+              </a>
+            )}
           </div>
         )}
 
@@ -116,31 +151,11 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        {(project.link || project.liveLink) && (
-          <div className="project-detail-footer">
-            {project.link && (
-              <a
-                className="project-link"
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github size={15} /> View repository <ExternalLink size={13} />
-              </a>
-            )}
-            {project.liveLink && (
-              <a
-                className="project-link project-link--live"
-                href={project.liveLink}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Globe size={15} /> {project.liveLabel || "Live demo"}{" "}
-                <ExternalLink size={13} />
-              </a>
-            )}
-          </div>
-        )}
+        <div className="project-detail-footer">
+          <TransitionLink to="/projects" className="project-link">
+            ← Back to all projects
+          </TransitionLink>
+        </div>
       </div>
     </section>
   );

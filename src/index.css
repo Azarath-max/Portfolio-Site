@@ -187,7 +187,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.7rem 1.2rem;
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 500;
@@ -195,20 +195,25 @@ button:focus-visible {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-primary {
   background: var(--color-accent);
   color: #ffffff;
+  box-shadow: 0 1px 2px light-dark(rgba(47, 111, 78, 0.18), rgba(0, 0, 0, 0.2));
 }
 
 .btn-primary:hover {
   background: var(--color-accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px light-dark(rgba(47, 111, 78, 0.2), rgba(0, 0, 0, 0.28));
 }
 
 .btn-secondary {
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
   border-color: var(--color-border);
 }
@@ -216,6 +221,18 @@ button:focus-visible {
 .btn-secondary:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: transparent;
+  padding-inline: 0.75rem;
+}
+
+.btn-ghost:hover {
+  color: var(--color-accent);
+  background: var(--color-accent-tint);
 }
 
 .icon-link {
