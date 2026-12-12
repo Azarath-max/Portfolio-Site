@@ -46,32 +46,30 @@
 }
 
 .navbar-brand {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  width: 36px;
-  height: 36px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-accent);
-  background: var(--color-surface);
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: transparent;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .navbar-brand:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent-tint);
   transform: translateY(-1px);
+  opacity: 0.9;
 }
 
 .navbar-brand-mark {
   display: block;
+  width: 34px;
+  height: 34px;
+  --brand-mark: light-dark(#14532D, #22C55E);
+  --brand-mark-end: light-dark(#1e6b3f, #5ee38f);
 }
 
 .navbar-links {
