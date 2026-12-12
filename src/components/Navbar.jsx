@@ -55,6 +55,7 @@ export default function Navbar() {
               width="26"
               height="26"
               rx="7"
+              fill="var(--brand-mark-fill)"
               stroke="url(#jp-mark-gradient)"
               strokeWidth="1.2"
             />
