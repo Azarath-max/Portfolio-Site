@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Github, Globe, X } from "lucide-react";
 import { projects } from "../data/portfolioData.js";
+import usePointerGlow from "../hooks/usePointerGlow.js";
 import TransitionLink from "./TransitionLink.jsx";
 import "./Projects.css";
 
@@ -18,10 +19,11 @@ const PROJECT_GROUPS = [
   },
 ];
 
-function ProjectCard({ project, onImageClick }) {
+function ProjectCard({ project, onImageClick, index }) {
   return (
     <article
-      className={`project-card ${project.status === "Completed" ? "project-card--completed" : ""}`}
+      className={`project-card glow-card stagger-item ${project.status === "Completed" ? "project-card--completed" : ""}`}
+      style={{ "--i": index }}
     >
       {project.image && (
         <button
@@ -101,6 +103,8 @@ export default function Projects() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const lightboxRef = useRef(null);
+  const gridRef = useRef(null);
+  usePointerGlow(gridRef, ".project-card", "projects");
 
   const openLightbox = (project) => {
     setLightboxImage({ src: project.image, title: project.title });
@@ -132,7 +136,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section reveal">
-      <div className="projects-wrap">
+      <div className="projects-wrap" ref={gridRef}>
         <h1 className="section-heading">Projects</h1>
         <p className="projects-intro">
           Backend services and automation systems built with Python, FastAPI, n8n,
@@ -153,10 +157,11 @@ export default function Projects() {
               <p className="project-group-note">{group.note}</p>
 
               <div className="projects-grid">
-                {groupProjects.map((project) => (
+                {groupProjects.map((project, index) => (
                   <ProjectCard
                     key={project.title}
                     project={project}
+                    index={index}
                     onImageClick={() => openLightbox(project)}
                   />
                 ))}

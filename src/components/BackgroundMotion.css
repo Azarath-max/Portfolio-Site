@@ -52,15 +52,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .bg-motion-orb--one {
-    animation: bg-float-a 24s ease-in-out infinite alternate;
+    animation: bg-float-a 6s ease-in-out infinite alternate;
   }
 
   .bg-motion-orb--two {
-    animation: bg-float-b 28s ease-in-out infinite alternate;
+    animation: bg-float-b 7s ease-in-out infinite alternate;
   }
 
   .bg-motion-orb--three {
-    animation: bg-float-c 32s ease-in-out infinite alternate;
+    animation: bg-float-c 8s ease-in-out infinite alternate;
   }
 }
 

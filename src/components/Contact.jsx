@@ -64,8 +64,12 @@ export default function Contact() {
           <aside className="contact-services" aria-label="What I can help with">
             <p className="contact-services-label">What I can help with</p>
             <ul className="contact-services-list">
-              {services.map((service) => (
-                <li className="contact-service" key={service.title}>
+              {services.map((service, index) => (
+                <li
+                  className="contact-service stagger-item"
+                  style={{ "--i": index }}
+                  key={service.title}
+                >
                   <h2 className="contact-service-title">{service.title}</h2>
                   <p className="contact-service-text">{service.text}</p>
                 </li>

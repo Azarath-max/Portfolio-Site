@@ -15,8 +15,12 @@ export default function About() {
         </div>
 
         <aside className="about-highlights" aria-label="Highlights">
-          {highlights.map((item) => (
-            <div className="about-highlight-row" key={item.label}>
+          {highlights.map((item, index) => (
+            <div
+              className="about-highlight-row stagger-item"
+              style={{ "--i": index }}
+              key={item.label}
+            >
               <span className="about-highlight-label">{item.label}</span>
               <span className="about-highlight-value">{item.value}</span>
             </div>

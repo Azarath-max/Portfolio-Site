@@ -67,10 +67,19 @@ export default function Hero() {
         </div>
 
         <aside className="hero-panel" aria-label="Quick facts">
-          {quickFacts.map((fact) => (
-            <div className="hero-panel-row" key={fact.label}>
+          {quickFacts.map((fact, index) => (
+            <div
+              className="hero-panel-row stagger-item"
+              style={{ "--i": index }}
+              key={fact.label}
+            >
               <span className="hero-panel-label">{fact.label}</span>
-              <span className="hero-panel-value">{fact.value}</span>
+              <span className="hero-panel-value">
+                {fact.label === "Status" && (
+                  <span className="status-dot" aria-hidden="true" />
+                )}
+                {fact.value}
+              </span>
             </div>
           ))}
         </aside>

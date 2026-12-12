@@ -84,16 +84,12 @@ export default function ProjectDetail() {
         <p className="project-detail-summary">{project.summary}</p>
 
         <div className="project-detail-meta" aria-label="Project details">
-          <div className="project-detail-meta-item">
+          <div className="project-detail-meta-item stagger-item" style={{ "--i": 0 }}>
             <span className="project-detail-meta-label">Type</span>
             <span className="project-detail-meta-value">{groupLabel}</span>
           </div>
-          <div className="project-detail-meta-item">
-            <span className="project-detail-meta-label">Status</span>
-            <span className="project-detail-meta-value">{project.status}</span>
-          </div>
           {project.techStack && (
-            <div className="project-detail-meta-item">
+            <div className="project-detail-meta-item stagger-item" style={{ "--i": 1 }}>
               <span className="project-detail-meta-label">Stack</span>
               <span className="project-detail-meta-value">
                 {project.techStack.slice(0, 4).join(", ")}

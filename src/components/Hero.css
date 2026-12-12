@@ -177,6 +177,34 @@
   color: var(--color-text);
 }
 
+.status-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: #4caf7d;
+  vertical-align: middle;
+  box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot {
+    animation: status-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.16);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(76, 175, 125, 0.08);
+    transform: scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-name,
   .hero-title,

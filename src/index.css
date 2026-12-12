@@ -201,15 +201,46 @@ button:focus-visible {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: var(--color-accent);
   color: #ffffff;
   box-shadow: 0 1px 2px light-dark(rgba(47, 111, 78, 0.18), rgba(0, 0, 0, 0.2));
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 45%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(130%);
 }
 
 .btn-primary:hover {
   background: var(--color-accent-dark);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px light-dark(rgba(47, 111, 78, 0.2), rgba(0, 0, 0, 0.28));
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px light-dark(rgba(47, 111, 78, 0.18), rgba(0, 0, 0, 0.2));
+}
+
+.btn-secondary:active,
+.btn-ghost:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
@@ -246,12 +277,20 @@ button:focus-visible {
   color: var(--color-text-secondary);
   transition:
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .icon-link:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  background: var(--color-accent-tint);
+  transform: translateY(-2px);
+}
+
+.icon-link:active {
+  transform: translateY(0);
 }
 
 /* Scroll-reveal fallback: an observer adds .is-visible where view timelines are unavailable. */
@@ -314,6 +353,49 @@ button:focus-visible {
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Pointer-follow glow for cards (values set by usePointerGlow). */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0;
+}
+
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--glow-x) var(--glow-y),
+    light-dark(rgba(47, 111, 78, 0.12), rgba(76, 175, 125, 0.14)),
+    transparent 62%
+  );
+  opacity: var(--glow-opacity);
+  transition: opacity 0.25s ease;
+}
+
+/* Staggered children: observer-fallback mode only.
+   In scroll-timeline mode the section reveal already carries the content. */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal .stagger-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    .reveal.is-visible .stagger-item {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
