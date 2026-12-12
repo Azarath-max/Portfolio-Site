@@ -57,14 +57,6 @@ export default function Navbar() {
               stroke="url(#jp-mark-gradient)"
               strokeWidth="1.2"
             />
-            {/* Inner corner accents */}
-            <path
-              d="M8 6.5H6.5V8M24 6.5H25.5V8M8 25.5H6.5V24M24 25.5H25.5V24"
-              stroke="var(--brand-mark)"
-              strokeWidth="0.9"
-              strokeLinecap="round"
-              opacity="0.75"
-            />
             {/* J */}
             <path
               d="M9.2 9H14.8V19.8C14.8 22.45 12.9 24.2 10.25 24.2C8.85 24.2 7.8 23.74 6.95 22.9L8.55 21.15C9 21.68 9.55 21.95 10.3 21.95C11.55 21.95 12.35 21.15 12.35 19.65V11.2H9.2V9Z"
