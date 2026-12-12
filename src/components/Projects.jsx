@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ExternalLink, Github, Globe, X } from "lucide-react";
+import { ExternalLink, Github, Globe, X } from "lucide-react";
 import { projects } from "../data/portfolioData.js";
 import usePointerGlow from "../hooks/usePointerGlow.js";
 import TransitionLink from "./TransitionLink.jsx";
@@ -102,22 +102,9 @@ function ProjectCard({ project, onImageClick, index }) {
 export default function Projects() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [showTop, setShowTop] = useState(false);
   const lightboxRef = useRef(null);
   const gridRef = useRef(null);
   usePointerGlow(gridRef, ".project-card", "projects");
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
 
   const openLightbox = (project) => {
     setLightboxImage({ src: project.image, title: project.title });
@@ -212,17 +199,6 @@ export default function Projects() {
           </>
         )}
       </dialog>
-
-      <button
-        type="button"
-        className={`back-to-top ${showTop ? "is-visible" : ""}`}
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        aria-hidden={!showTop}
-        tabIndex={showTop ? 0 : -1}
-      >
-        <ArrowUp size={20} />
-      </button>
     </section>
   );
 }

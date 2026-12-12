@@ -13,6 +13,7 @@ import BackgroundMotion from "./components/BackgroundMotion.jsx";
 import NotFound from "./components/NotFound.jsx";
 import ProjectDetail from "./components/ProjectDetail.jsx";
 import Resume from "./components/Resume.jsx";
+import BackToTop from "./components/BackToTop.jsx";
 import useScrollReveal from "./hooks/useScrollReveal.js";
 import useDocumentMeta from "./hooks/useDocumentMeta.js";
 
@@ -60,6 +61,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
