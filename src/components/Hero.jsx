@@ -66,27 +66,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-aside">
-          <figure className="hero-portrait">
-            <img
-              src="/portrait.jpg"
-              alt="Portrait of John Gabriel Panopio"
-              width="992"
-              height="1056"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </figure>
-
-          <aside className="hero-panel" aria-label="Quick facts">
-            {quickFacts.map((fact) => (
-              <div className="hero-panel-row" key={fact.label}>
-                <span className="hero-panel-label">{fact.label}</span>
-                <span className="hero-panel-value">{fact.value}</span>
-              </div>
-            ))}
-          </aside>
-        </div>
+        <aside className="hero-panel" aria-label="Quick facts">
+          {quickFacts.map((fact) => (
+            <div className="hero-panel-row" key={fact.label}>
+              <span className="hero-panel-label">{fact.label}</span>
+              <span className="hero-panel-value">{fact.value}</span>
+            </div>
+          ))}
+        </aside>
       </div>
     </section>
   );
