@@ -1,14 +1,14 @@
 :root {
   color-scheme: light dark;
 
-  --color-bg: light-dark(#fafbf9, #14171a);
+  --color-bg: light-dark(#f4f7f5, #14171a);
   --color-surface: light-dark(#ffffff, #1b1f22);
   --color-text: light-dark(#1a1d1b, #edefea);
-  --color-text-secondary: light-dark(#5b615c, #9ba39b);
-  --color-border: light-dark(#e1e4de, #2b2f2c);
+  --color-text-secondary: light-dark(#56605a, #9ba39b);
+  --color-border: light-dark(#d7e1da, #2b2f2c);
   --color-accent: light-dark(#2f6f4e, #4caf7d);
   --color-accent-dark: light-dark(#234f38, #6fc79a);
-  --color-accent-tint: light-dark(#eaf2ee, rgba(76, 175, 125, 0.14));
+  --color-accent-tint: light-dark(#e6f1eb, rgba(76, 175, 125, 0.14));
 
   --font-sans:
     "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -45,7 +45,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 10% 0%, light-dark(rgba(47, 111, 78, 0.08), transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 90% 10%, light-dark(rgba(47, 111, 78, 0.05), transparent) 0%, transparent 70%);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -147,6 +150,10 @@ button:focus-visible {
 .section {
   padding: var(--space-6) 0;
   border-bottom: 1px solid var(--color-border);
+}
+
+.section:nth-of-type(even) {
+  background: light-dark(rgba(47, 111, 78, 0.025), transparent);
 }
 
 .section:last-of-type {
@@ -354,6 +361,16 @@ button:focus-visible {
   to {
     transform: scaleX(1);
   }
+}
+
+/* Subtle depth in light mode. */
+.hero-panel,
+.about-highlights,
+.skills-card,
+.experience-item,
+.contact-services,
+.project-detail-meta {
+  box-shadow: light-dark(0 6px 18px rgba(30, 50, 40, 0.05), none);
 }
 
 /* Pointer-follow glow for cards (values set by usePointerGlow). */

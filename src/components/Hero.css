@@ -101,6 +101,14 @@
   }
 }
 
+.hero-emblem {
+  display: block;
+  width: min(220px, 60vw);
+  height: auto;
+  margin-bottom: var(--space-2);
+  object-fit: contain;
+}
+
 .hero-name {
   font-family: var(--font-mono);
   font-size: 0.85rem;
