@@ -42,24 +42,39 @@ export default function Navbar() {
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="jp-mark-gradient" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <linearGradient id="jp-mark-gradient" x1="8" y1="7" x2="24" y2="25" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="var(--brand-mark)" />
                 <stop offset="100%" stopColor="var(--brand-mark-end)" />
               </linearGradient>
             </defs>
+            {/* Outer chamfered frame */}
+            <path
+              d="M9 2.5H23L29.5 9V23L23 29.5H9L2.5 23V9L9 2.5Z"
+              stroke="url(#jp-mark-gradient)"
+              strokeWidth="1.2"
+              strokeLinejoin="miter"
+            />
+            {/* Inner corner accents */}
+            <path
+              d="M9.5 5.5H7.5V7.5M22.5 5.5H24.5V7.5M9.5 26.5H7.5V24.5M22.5 26.5H24.5V24.5"
+              stroke="var(--brand-mark)"
+              strokeWidth="0.9"
+              strokeLinecap="square"
+              opacity="0.75"
+            />
             {/* J */}
             <path
-              d="M7 6H15V20.5C15 24.09 12.31 26.5 8.75 26.5C6.8 26.5 5.35 25.86 4.25 24.7L6.45 22.4C7.02 23.02 7.8 23.4 8.8 23.4C10.52 23.4 11.6 22.35 11.6 20.35V9.1H7V6Z"
+              d="M9.2 9H14.8V19.8C14.8 22.45 12.9 24.2 10.25 24.2C8.85 24.2 7.8 23.74 6.95 22.9L8.55 21.15C9 21.68 9.55 21.95 10.3 21.95C11.55 21.95 12.35 21.15 12.35 19.65V11.2H9.2V9Z"
               fill="url(#jp-mark-gradient)"
             />
             {/* P */}
             <path
-              d="M17.5 6H23.2C27.1 6 29.5 8.35 29.5 11.9C29.5 15.45 27.1 17.8 23.2 17.8H20.9V26H17.5V6ZM20.9 14.85H22.95C25 14.85 26.05 13.72 26.05 11.9C26.05 10.08 25 8.95 22.95 8.95H20.9V14.85Z"
+              d="M17 9H21.35C24.2 9 26 10.75 26 13.35C26 15.95 24.2 17.7 21.35 17.7H19.45V23.8H17V9ZM19.45 15.55H21.1C22.55 15.55 23.45 14.7 23.45 13.35C23.45 12 22.55 11.15 21.1 11.15H19.45V15.55Z"
               fill="url(#jp-mark-gradient)"
             />
             {/* Geometric accent cut */}
             <path
-              d="M15 13.5L17.5 11V16L15 18.5V13.5Z"
+              d="M15.1 14.1L17 12.2V16.1L15.1 18V14.1Z"
               fill="var(--brand-mark)"
               opacity="0.9"
             />
