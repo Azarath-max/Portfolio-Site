@@ -80,6 +80,32 @@
   transform: scale(1.02);
 }
 
+.project-image-button--video {
+  position: relative;
+  cursor: pointer;
+}
+
+.project-image-button--video .project-image {
+  display: block;
+}
+
+.project-video-badge {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 18, 17, 0.84);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .project-image {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Github, Globe, X } from "lucide-react";
+import { ExternalLink, Github, Globe, Play, X } from "lucide-react";
 import { projects } from "../data/portfolioData.js";
 import usePointerGlow from "../hooks/usePointerGlow.js";
 import TransitionLink from "./TransitionLink.jsx";
@@ -15,7 +15,7 @@ const PROJECT_GROUPS = [
   {
     key: "automation",
     label: "Workflow automation",
-    note: "n8n pipelines that validate input, call an LLM, and route the result.",
+    note: "n8n and Make.com pipelines that validate input, route work, and log every run.",
   },
 ];
 
@@ -25,21 +25,39 @@ function ProjectCard({ project, onImageClick, index }) {
       className={`project-card glow-card stagger-item ${project.status === "Completed" ? "project-card--completed" : ""}`}
       style={{ "--i": index }}
     >
-      {project.image && (
-        <button
-          className="project-image-button"
-          onClick={onImageClick}
-          aria-label={`View larger screenshot of ${project.title}`}
-        >
-          <img
-            className="project-image"
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            loading="lazy"
-            decoding="async"
-          />
-        </button>
-      )}
+      {project.image &&
+        (project.demoVideo ? (
+          <TransitionLink
+            to={`/projects/${project.slug}`}
+            className="project-image-button project-image-button--video"
+            aria-label={`Watch the ${project.title} demo video`}
+          >
+            <img
+              className="project-image"
+              src={project.image}
+              alt={`${project.title} demo video poster`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="project-video-badge" aria-hidden="true">
+              <Play size={13} fill="currentColor" /> Watch demo
+            </span>
+          </TransitionLink>
+        ) : (
+          <button
+            className="project-image-button"
+            onClick={onImageClick}
+            aria-label={`View larger screenshot of ${project.title}`}
+          >
+            <img
+              className="project-image"
+              src={project.image}
+              alt={`Screenshot of ${project.title}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        ))}
 
       <div className="project-card-body">
         <div className="project-header">
@@ -140,7 +158,7 @@ export default function Projects() {
         <h1 className="section-heading">Projects</h1>
         <p className="projects-intro">
           Backend services and automation systems built with Python, FastAPI, n8n,
-          REST APIs, databases, and AI integrations. Open any project for its
+          Make.com, REST APIs, databases, and AI integrations. Open any project for its
           architecture, implementation, and testing notes. Developed with
           AI-assisted workflows, directed and reviewed by me.
         </p>

@@ -81,7 +81,7 @@ export const skillGroups = [
   },
   {
     category: "Automation",
-    skills: ["n8n", "Zapier"],
+    skills: ["n8n", "Make.com", "Zapier"],
   },
   {
     category: "Testing & Tooling",
@@ -228,6 +228,82 @@ export const projects = [
         "Connect an email provider behind an explicit send action after approval.",
         "Add role-aware assignment and team queues.",
         "Evaluate draft quality with human feedback signals beyond unedited approval rate.",
+      ],
+    },
+  },
+  {
+    title: "Document Chaser — Automated Document Follow-up",
+    slug: "document-chaser",
+    category: "automation",
+    status: "Completed",
+    summary:
+      "A document-chasing workflow for accounting firms: intake form, Sheets tracker, welcome email, and a day 3 / 7 / 10 reminder ladder that stops on upload. Built in Make and Google Workspace, with a 62-second narrated walkthrough video.",
+    techStack: [
+      "Make.com",
+      "Tally",
+      "Google Sheets",
+      "Gmail",
+      "Google Drive",
+      "Webhooks",
+    ],
+    liveLink: "https://panopio-automation.vercel.app/how-document-chasing.html",
+    liveLabel: "Walkthrough & flowchart",
+    demoVideo: {
+      webm: "/projects/document-chaser-demo-vo.webm",
+      mp4: "/projects/document-chaser-demo-vo.mp4",
+      poster: "/projects/document-chaser-demo-poster.jpg",
+      caption:
+        "62-second illustrative walkthrough of the Make.com and Google Workspace build, narrated with a synthetic voice.",
+      credit:
+        'Music: "Carefree" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0',
+      creditUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    image: "/projects/document-chaser-demo-poster.jpg",
+    details: {
+      overview:
+        "Document Chaser is a back-office automation pattern for firms that collect bank statements, receipts, and IDs from clients. A request is entered once, the client gets an upload link, and a scheduled ladder follows up until the file arrives or the job is escalated to a call list. The video above is an illustrative walkthrough of the Make.com + Google Workspace build, rendered from an HTML timeline rather than recorded from a live client account.",
+      problem:
+        "Small accounting and bookkeeping firms chase the same documents by hand across several emails. Nobody has one view of who still owes what, follow-ups depend on someone remembering, clients keep getting chased after they have already sent everything, and quiet clients surface only when a deadline is missed.",
+      what_i_did: [
+        "Designed the workflow as three Make.com scenarios: new client intake, a scheduled reminder ladder, and file received (stop the ladder).",
+        "Defined the tracker sheet (client, email, documents needed, due date, status, reminders sent, last reminder, upload link, notes) plus an append-only log tab.",
+        "Wrote the 62-second demo script and rendered the walkthrough video from a deterministic HTML timeline, with burned-in captions, a synthetic voiceover, and a CC BY music bed.",
+        "Built the public explainer page with a plain-English flowchart, the honest limits of the demo, and the video.",
+      ],
+      technologies: [
+        "Make.com (webhooks, router, filters, Google Sheets, Gmail, Google Drive modules)",
+        "Tally form (intake)",
+        "Google Sheets (tracker + append-only log)",
+        "Gmail (welcome, reminders, escalation alert)",
+        "Google Drive (shared upload folder)",
+        "HTML/CSS/JS + Playwright + ffmpeg (demo video production)",
+      ],
+      architecture: [
+        "Scenario 1 — New client: a webhook receives the form, a Set variable computes the due date, Google Sheets adds a row with Status Awaiting and Reminders sent 0, Gmail sends the welcome email with the upload link, and a log row is appended.",
+        "Scenario 2 — Reminder ladder (daily): finds rows still Awaiting or Partial, sends a friendly reminder on day 3 and a direct reminder naming the missing document on day 7, increments Reminders sent, and after two ignored reminders flips Status to Escalated and emails a call list to the firm.",
+        "Scenario 3 — File received: Drive watches the upload folder, matches the file to the client row, sets Status to Complete, sends a thank-you, and logs the event.",
+        "Because Scenario 2 only selects Awaiting or Partial rows, a completed client drops out of the ladder automatically.",
+        "Error routes on the write and email modules send a failure email to the owner, so a broken run is visible instead of silent.",
+      ],
+      implementation: [
+        "AI is deliberately not used: every step is deterministic validation, lookup, and scheduling, which keeps timing and status transitions predictable.",
+        "Status is limited to Awaiting, Partial, Complete, or Escalated, and Reminders sent is capped so the ladder cannot loop forever.",
+        "The Log tab is append-only (add row, never update), giving each request a readable history of created, reminder, escalated, and received events.",
+        "The demo video is generated deterministically from scene.html (window.renderAt(t)) and captured frame by frame, so copy or timing edits do not need a screen recording.",
+      ],
+      challenges: [
+        "Preventing double-chasing: reminders must stop on their own when a file arrives, so the ladder's filter, not a person, decides who is still active.",
+        "Keeping the status sheet useful to a non-technical owner: only four statuses and one number (reminders sent) drive every decision.",
+        "Pacing eight voiceover lines and a music bed to an existing 62-second cut without retiming the animation; each line is trimmed and checked against its scene window, and the music ducks under speech so the voice stays clear.",
+      ],
+      testing: [
+        "Walkthrough rendered and checked frame by frame (62 s, 1920x1080, 30 fps), then encoded to MP4 and WebM; loudness mixed to about -15 LUFS integrated with true peak below -1.5 dBFS.",
+        "The clickable end-to-end demo (Tally form -> Make webhook -> a real row and welcome email) is still a spec item, not live; the video and flowchart explain the intended behaviour.",
+      ],
+      future: [
+        "Publish the clickable Tally -> Make -> Sheets demo page so a visitor can trigger a real row and welcome email.",
+        "Add an SMS or WhatsApp escalation channel alongside email.",
+        "Package the scenario as a reusable template with a per-client Drive folder.",
       ],
     },
   },

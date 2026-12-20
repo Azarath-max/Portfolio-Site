@@ -124,14 +124,62 @@ export default function ProjectDetail() {
           </div>
         )}
 
-        {project.image && (
-          <img
-            className="project-detail-image"
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            loading="lazy"
-            decoding="async"
-          />
+        {project.demoVideo ? (
+          <figure className="project-demo-video">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              width="1280"
+              height="720"
+              poster={project.demoVideo.poster}
+              aria-label={`${project.title} demo video`}
+            >
+              {project.demoVideo.webm && (
+                <source src={project.demoVideo.webm} type="video/webm" />
+              )}
+              {project.demoVideo.mp4 && (
+                <source src={project.demoVideo.mp4} type="video/mp4" />
+              )}
+              {project.liveLink && (
+                <a href={project.liveLink}>
+                  Watch the walkthrough on the automation site
+                </a>
+              )}
+            </video>
+            <figcaption>
+              {project.demoVideo.caption && (
+                <span>{project.demoVideo.caption}</span>
+              )}
+              {project.demoVideo.credit && (
+                <span className="project-demo-video-credit">
+                  {project.demoVideo.credit}
+                  {project.demoVideo.creditUrl && (
+                    <>
+                      {" — "}
+                      <a
+                        href={project.demoVideo.creditUrl}
+                        target="_blank"
+                        rel="license noreferrer"
+                      >
+                        license
+                      </a>
+                    </>
+                  )}
+                </span>
+              )}
+            </figcaption>
+          </figure>
+        ) : (
+          project.image && (
+            <img
+              className="project-detail-image"
+              src={project.image}
+              alt={`Screenshot of ${project.title}`}
+              loading="lazy"
+              decoding="async"
+            />
+          )
         )}
 
         <div className="project-detail-sections">

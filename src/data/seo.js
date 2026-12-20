@@ -27,7 +27,7 @@ export const routeMeta = {
   "/projects": {
     title: "Projects — John Gabriel Panopio",
     description:
-      "Backend and automation projects: a FastAPI ticket triage service with tests and CI, and n8n pipelines with input validation, AI routing, and error handling.",
+      "Backend and automation projects: a FastAPI ticket triage service with tests and CI, and n8n and Make.com pipelines with input validation, routing, and error handling.",
   },
   "/skills": {
     title: "Skills — John Gabriel Panopio",
