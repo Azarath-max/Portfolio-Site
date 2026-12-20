@@ -115,6 +115,14 @@ export const projects = [
     liveLabel: "Live API docs",
     image: "/projects/cs-triage-api.svg",
     details: {
+      flow: [
+        { label: "Inbound message hits POST /v1/messages", kind: "input" },
+        { label: "Validate request & reject duplicates (422 / no-op)", kind: "process" },
+        { label: "Gemini classifies the message against a strict schema", kind: "process" },
+        { label: "Code re-validates output and computes health + routing rules", kind: "decision" },
+        { label: "Risky or low confidence? Hold for human review (no draft sent)", kind: "warn" },
+        { label: "Write audit log + return queue, response mode, and reasons", kind: "output" },
+      ],
       overview:
         "An inbound support message is validated, classified by an LLM against a schema, re-validated in code, scored against deterministic account-health rules, and routed to a queue with an explicit response mode. Risky or uncertain cases are held for a human before anything is sent. The service runs with no API key, no database, and no Docker, because the classifier and repository both sit behind interfaces.",
       problem:
@@ -192,6 +200,14 @@ export const projects = [
     liveLabel: "Live demo",
     image: "/projects/draftdesk.png",
     details: {
+      flow: [
+        { label: "Inbound message / webhook creates a ticket", kind: "input" },
+        { label: "Retrieve relevant knowledge-base chunks (pgvector)", kind: "process" },
+        { label: "Gemini classifies and drafts a grounded reply", kind: "process" },
+        { label: "Code validates citations & crisis/priority rules", kind: "decision" },
+        { label: "Agent reviews, edits, approves, or rejects the draft", kind: "warn" },
+        { label: "Decision + audit event recorded (nothing auto-sent)", kind: "output" },
+      ],
       overview:
         "DraftDesk is a support triage workspace: inbound messages become tickets, Gemini drafts a response grounded in retrieved knowledge-base documents, and an agent reviews, edits, approves, or rejects the draft. The core rule is enforced in code — AI drafts, human decides.",
       problem:
@@ -326,6 +342,14 @@ export const projects = [
     link: "https://github.com/Azarath-max/ai-lead-qualification-system",
     image: "/projects/lead-qualification.png",
     details: {
+      flow: [
+        { label: "Inbound lead arrives via form / webhook", kind: "input" },
+        { label: "Validate fields and check Airtable for duplicates", kind: "process" },
+        { label: "Gemini scores the lead using a fixed schema", kind: "process" },
+        { label: "High-value lead?", kind: "decision" },
+        { label: "Route to the right owner + notify in Slack", kind: "output" },
+        { label: "Log the result and alert on failures instead of going silent", kind: "output" },
+      ],
       overview:
         "An n8n automation that takes an inbound sales lead from a raw form submission to a scored, categorized, routed, and partially drafted follow-up. It was built as a client-style deliverable for a small B2B service business.",
       problem:
@@ -389,6 +413,14 @@ export const projects = [
     link: "https://github.com/Azarath-max/AI-Customer-Support-Ticket-Triage-Routing-System-",
     image: "/projects/AI Customer Support Ticket Triage & Routing System.png",
     details: {
+      flow: [
+        { label: "Support ticket submitted", kind: "input" },
+        { label: "Validate input before any AI call", kind: "process" },
+        { label: "Gemini classifies priority, category, and sentiment", kind: "process" },
+        { label: "High priority or risky case?", kind: "decision" },
+        { label: "Alert a human for urgent review", kind: "warn" },
+        { label: "Route, log, and track the ticket outcome", kind: "output" },
+      ],
       overview:
         "An n8n automation that takes a support ticket from a raw form submission to a classified, prioritized, and routed response, and only pulls a human in where a human decision matters, such as an urgent alert or a failed AI analysis.",
       problem:
@@ -450,6 +482,14 @@ export const projects = [
     link: "https://github.com/Azarath-max/AI-Customer-Success-Inbound-Automation-Triage-System",
     image: "/projects/architecture.jpg",
     details: {
+      flow: [
+        { label: "Inbound customer request received", kind: "input" },
+        { label: "Retrieve account context + knowledge base (RAG)", kind: "process" },
+        { label: "Gemini classifies the request", kind: "process" },
+        { label: "Deterministic health/routing rules decide the next step", kind: "decision" },
+        { label: "Needs approval? Hold for human review", kind: "warn" },
+        { label: "Route, notify, and store the outcome in PostgreSQL", kind: "output" },
+      ],
       overview:
         "An inbound customer success system built in n8n with a PostgreSQL database. It classifies a request, looks up the customer, retrieves trusted knowledge, drafts a response, and routes the case using business rules.",
       technologies: [
@@ -502,6 +542,13 @@ export const projects = [
     link: "https://github.com/Azarath-max/AI-Customer-Onboarding-Welcome-Automation",
     image: "/projects/AI Customer Onboarding Welcome Automation.png",
     details: {
+      flow: [
+        { label: "Salesforce opportunity moves to Closed Won", kind: "input" },
+        { label: "Pull contact/account data (SOQL) and validate it", kind: "process" },
+        { label: "Draft a welcome message with Gemini", kind: "process" },
+        { label: "Human approves the draft in Slack", kind: "decision" },
+        { label: "Send the approved message and record the result", kind: "output" },
+      ],
       overview:
         "An n8n workflow that sends a welcome email when a Salesforce deal closes. Salesforce is the source of truth, Gemini is used only to draft the email, and a person approves it in Slack before it is sent.",
       technologies: [
@@ -561,6 +608,13 @@ export const projects = [
     link: "https://github.com/Azarath-max/it-helpdesk",
     image: "/projects/it-helpdesk.png",
     details: {
+      flow: [
+        { label: "User signs in and submits a support ticket", kind: "input" },
+        { label: "API validates the request and applies auth/role checks", kind: "process" },
+        { label: "Ticket stored and lifecycle updated (status/assignee)", kind: "process" },
+        { label: "Audit event + notification/webhook recorded", kind: "decision" },
+        { label: "Agent responds/resolves; user tracks status", kind: "output" },
+      ],
       overview:
         "A full-stack ticketing platform examined as a learning exercise in production-grade software architecture. The system implements core ticket lifecycle features (creation, status tracking, assignment, resolution) using a modular monolith architecture with Python FastAPI and React.",
       what_i_learned: [

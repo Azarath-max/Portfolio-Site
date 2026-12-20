@@ -8,6 +8,7 @@ import "./ProjectDetail.css";
 // Order and labels for the detail sections. A section only renders if the project has it.
 const DETAIL_SECTIONS = [
   { key: "overview", label: "Overview" },
+  { key: "flow", label: "How it works" },
   { key: "what_i_learned", label: "What I learned" },
   { key: "what_i_did", label: "What I did" },
   { key: "problem", label: "Problem solved" },
@@ -19,10 +20,37 @@ const DETAIL_SECTIONS = [
   { key: "future", label: "Future improvements" },
 ];
 
+function FlowChart({ steps }) {
+  return (
+    <div className="project-flow" aria-label="Project flow">
+      {steps.map((step, index) => {
+        const kind = step.kind || "process";
+        return (
+          <div className="project-flow-row" key={`${index}-${step.label}`}>
+            <div className={`project-flow-node project-flow-node--${kind}`}>
+              <span className="project-flow-index" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span className="project-flow-label">{step.label}</span>
+            </div>
+            {index < steps.length - 1 && (
+              <div className="project-flow-arrow" aria-hidden="true">
+                <span className="project-flow-line" />
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function DetailSection({ sectionKey, label, value }) {
   let body;
   if (typeof value === "string") {
     body = <p>{value}</p>;
+  } else if (sectionKey === "flow") {
+    body = <FlowChart steps={value} />;
   } else if (sectionKey === "technologies") {
     body = (
       <div className="project-tech-tags">

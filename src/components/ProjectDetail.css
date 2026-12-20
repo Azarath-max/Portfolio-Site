@@ -135,3 +135,104 @@
   color: var(--color-accent);
   margin-bottom: 0.5rem;
 }
+
+/* Flowchart */
+.project-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 0.25rem;
+  max-width: 100%;
+}
+
+.project-flow-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.project-flow-node {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  min-width: min(100%, 320px);
+  max-width: 100%;
+}
+
+.project-flow-node--input {
+  border-color: light-dark(#bfd7c9, #2f5a43);
+  background: light-dark(#f3f8f5, #17211c);
+}
+
+.project-flow-node--decision {
+  border-color: light-dark(#d8c9a8, #5a4a2a);
+  background: light-dark(#fbf8f1, #211d16);
+}
+
+.project-flow-node--warn {
+  border-color: light-dark(#e3c7a8, #6a4a2a);
+  background: light-dark(#fff8f2, #241a14);
+}
+
+.project-flow-node--output {
+  border-color: light-dark(#b9d5c5, #2f6a4a);
+  background: light-dark(#f1f8f4, #15231c);
+}
+
+.project-flow-index {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: light-dark(#e7efe9, #23302a);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  margin-top: 0.05rem;
+}
+
+.project-flow-label {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.project-flow-arrow {
+  display: flex;
+  justify-content: flex-start;
+  width: min(100%, 320px);
+  padding-left: 1.45rem;
+}
+
+.project-flow-line {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+  position: relative;
+}
+
+.project-flow-line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-text-secondary);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .project-flow-node { min-width: 100%; }
+  .project-flow-arrow { width: 100%; }
+}
