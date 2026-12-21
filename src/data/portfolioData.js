@@ -93,6 +93,79 @@ export const learningSkills = ["TypeScript", "Node.js"];
 
 export const projects = [
   {
+    title: "HiramBayan",
+    slug: "hirambayan",
+    category: "backend",
+    status: "Completed",
+    summary:
+      "A Filipino community tool-sharing app (web + Android) for borrowing and lending items in your community. Users sign up with full name + password, post lend/need listings with photos and usage categories, request borrows with duration/intended use/return due date, accept a one-tap agreement record, and track trust score deductions for late returns.",
+    techStack: [
+      "TypeScript",
+      "React Native",
+      "Expo / Expo Router",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "SQLite / PostgreSQL",
+      "JWT",
+      "Zod",
+    ],
+    link: "https://github.com/Azarath-max/hirambayan",
+    liveLink: "https://expo.dev/accounts/azarath/projects/hirambayan/builds/37ffdfe4-58e7-4f49-ba19-62c5d3aecc60",
+    liveLabel: "Android APK",
+    image: "/projects/hirambayan.svg",
+    details: {
+      flow: [
+        { label: "User creates account (full name + password)", kind: "input" },
+        { label: "Post a lend/need item with photo and usage category", kind: "process" },
+        { label: "Borrower picks item, sets days/use/return due date", kind: "process" },
+        { label: "One-tap agreement record is saved with the booking", kind: "decision" },
+        { label: "Owner approves/pickup/confirm return", kind: "output" },
+        { label: "Late return records violation and deducts trust score", kind: "warn" },
+      ],
+      overview:
+        "HiramBayan is a full-stack community tool-sharing app built for web and Android. It supports the full borrow/lend flow: account creation, photo listings, usage-based categories, borrow requests with clear return terms, stored agreement records, and trust-score penalties for late returns.",
+      problem:
+        "Borrowing tools in a community is usually informal and messy: unclear return dates, no record of what was agreed, and no accountability when items come back late. HiramBayan makes the handoff simple but explicit.",
+      technologies: [
+        "Expo / React Native / Expo Router (web + Android)",
+        "TypeScript",
+        "Node.js + Express",
+        "Prisma ORM",
+        "SQLite (dev) / PostgreSQL schema for deploy",
+        "JWT auth + bcrypt",
+        "Zod validation",
+      ],
+      architecture: [
+        "Expo Router app serves web and native from one codebase; API base URL is configurable via EXPO_PUBLIC_API_BASE_URL.",
+        "Express API exposes auth, tools, uploads, bookings, reviews, and reports routes with Zod validation.",
+        "Prisma models users, tools, bookings, reviews, reports, and messages; booking stores borrowDays, intendedUse, returnDueAt, and agreement snapshot.",
+        "Image uploads are accepted as base64 data URLs, stored locally, and served via /uploads (auth required for upload).",
+        "Booking return flow is transactional: late returns compute penalty and decrement borrower trust score.",
+      ],
+      implementation: [
+        "Built usage-based category catalog (plumbing, electrical, cleaning, etc.) and category-filtered tool browsing.",
+        "Implemented one-tap borrowing agreement snapshot stored on the booking record for clear consent/terms.",
+        "Added owner/borrower booking actions (approve/decline/pickup/return/cancel) and trust-score deduction for late returns.",
+        "Added profile photo upload, language prompt/settings, and a download-first web landing with Android APK link.",
+      ],
+      challenges: [
+        "Keeping the borrow flow fast while still capturing the key terms (duration, intended use, return due date, agreement).",
+        "Supporting both SQLite local dev and PostgreSQL deployment with Prisma schema variants.",
+        "Keeping the UI lightweight for lower-end devices while improving the visual design.",
+      ],
+      testing: [
+        "Typechecked API (tsc --noEmit) and mobile (Expo/TS typecheck).",
+        "Manual smoke flow: register/login, post item with photo/category, create borrow request, approve/return, verify trust-score deduction.",
+      ],
+      future: [
+        "Add in-app messaging UI, notifications, and admin moderation screens.",
+        "Move uploads to object storage and add stronger rate limiting/monitoring.",
+        "Publish Android build to Play internal testing and add iOS/TestFlight.",
+      ],
+    },
+  },
+  {
     title: "Customer Support Triage API",
     slug: "customer-support-triage-api",
     category: "backend",

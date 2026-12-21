@@ -1,0 +1,34 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E5B3F"/>
+      <stop offset="100%" stop-color="#2A6A4C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="none" stroke="#F3D27A" stroke-opacity="0.25"/>
+  <g fill="#F3D27A">
+    <rect x="90" y="90" width="120" height="10" rx="5"/>
+    <rect x="220" y="90" width="120" height="10" rx="5" fill="#E7B24A"/>
+    <rect x="350" y="90" width="120" height="10" rx="5" fill="#D97B4A"/>
+    <rect x="480" y="90" width="120" height="10" rx="5" fill="#4FAE7A"/>
+  </g>
+  <text x="90" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#FFF9EF">HiramBayan</text>
+  <text x="90" y="250" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#E6EFE8">Community tool-sharing app • Web + Android</text>
+  <g transform="translate(860 250)">
+    <ellipse cx="60" cy="0" rx="8" ry="10" fill="#F3E7C8" opacity="0.7"/>
+    <ellipse cx="85" cy="-10" rx="8" ry="12" fill="#F3E7C8" opacity="0.55"/>
+    <ellipse cx="110" cy="0" rx="8" ry="10" fill="#F3E7C8" opacity="0.7"/>
+    <path d="M40 30 h100 l-12 70 a18 18 0 0 1 -18 16 h-40 a18 18 0 0 1 -18 -16 z" fill="#F6EBDD"/>
+    <rect x="58" y="78" width="64" height="16" rx="6" fill="#8A5A3A"/>
+    <rect x="20" y="122" width="140" height="10" rx="5" fill="#E7D7BE"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFF9EF">
+    <text x="90" y="360">Borrow / lend tools by category</text>
+    <text x="90" y="405">Photo listings • clear return terms</text>
+    <text x="90" y="450">Agreement record • trust score</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#D7E6DB">
+    <text x="90" y="540">Expo • TypeScript • Express • Prisma • SQLite/Postgres</text>
+  </g>
+</svg>
